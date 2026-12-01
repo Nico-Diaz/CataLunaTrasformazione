@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import monograma from '../assets/marca/monograma-navy.png';
+import { contacto } from '../data/sitio';
+---
+
+<Base
+  title={`Privacidad — ${contacto.nombreCorto}`}
+  description={`Qué datos se guardan cuando le escribís a ${contacto.nombreCorto} desde la web y cómo pedir que se borren.`}
+>
+  <header class="priv-cabecera container">
+    <a href="/" class="priv-volver">
+      <Image src={monograma} alt="" width={40} height={40} />
+      <span>Volver al inicio</span>
+    </a>
+  </header>
+
+  <main id="contenido" class="seccion">
+    <article class="container priv">
+      <p class="label">Privacidad</p>
+      <h1>Qué pasa con tus datos</h1>
+
+      <h2>Qué se guarda</h2>
+      <p>
+        Cuando completás el formulario "Contame tu idea", se guardan tu nombre, la línea y la prenda que elegiste, la
+        fecha del evento si la pusiste, los links, las fotos que subiste, tu mensaje y el turno que te interesó. No se
+        pide ni se guarda tu teléfono: la conversación sigue por WhatsApp.
+      </p>
+
+      <h2>Para qué</h2>
+      <p>
+        Solo para responder tu consulta, preparar el presupuesto y coordinar la primera cita. No se venden ni se
+        comparten con nadie.
+      </p>
+
+      <h2>Dónde y por cuánto tiempo</h2>
+      <p>
+        Se guardan en Supabase, un servicio de base de datos en la nube, y solo {contacto.nombreCorto} puede verlos
+        desde su panel. Las fotos se abren con un link difícil de adivinar, para que puedan viajar por WhatsApp.
+        Cuando la consulta se marca como atendida, se borran la consulta y sus fotos.
+      </p>
+
+      <h2>Estadísticas y publicidad</h2>
+      <p>
+        Esta web usa el Píxel de Meta (Facebook e Instagram) para medir las visitas y mostrar anuncios a quienes ya la
+        conocen. Meta puede usar cookies con ese fin. Podés bloquearlas desde la configuración de tu navegador o de tu
+        cuenta de Meta.
+      </p>
+
+      <h2>Tus derechos</h2>
+      <p>
+        Podés pedir en cualquier momento ver, corregir o borrar tus datos escribiendo a
+        <a href={`mailto:${contacto.email}`}>{contacto.email}</a>. Responsable: {contacto.nombre}, {contacto.ciudad}.
+      </p>
+      <p class="priv-legal">
+        La Agencia de Acceso a la Información Pública, órgano de control de la Ley 25.326, atiende las denuncias y
+        reclamos de quienes vean afectados sus derechos sobre sus datos personales.
+      </p>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .priv-cabecera {
+    padding-block: 1.25rem;
+  }
+
+  .priv-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .priv-volver:hover span {
+    text-decoration: underline;
+  }
+
+  .priv {
+    max-width: 42rem;
+  }
+
+  .priv h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .priv h2 {
+    font-size: 1.35rem;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .priv p {
+    color: var(--texto-suave);
+  }
+
+  .priv-legal {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+  }
+</style>

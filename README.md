@@ -31,14 +31,20 @@ Sin `.env` el sitio funciona en **modo demo**: la agenda muestra turnos de ejemp
    select id from auth.users where email = 'cata.luna0499@gmail.com';
    ```
 6. **Authentication → URL Configuration**: en *Site URL* poner la dirección final de la web (para que funcione "Olvidé mi contraseña").
-7. Copiar `.env.example` como `.env` y completar con *Project URL* y *anon public key* (Project Settings → API).
+7. Copiar `.env.example` como `.env` y completar con *Project URL* y *anon public key* (Project Settings → API), y `SITE_URL` con la dirección final de la web.
 
 ## Publicar
 
 Cualquier hosting estático sirve (Vercel, Netlify, Cloudflare Pages):
 
 - Comando de build: `npm run build` · carpeta de salida: `dist`
-- Variables de entorno: `SUPABASE_URL` y `SUPABASE_ANON_KEY`
+- Variables de entorno: `SUPABASE_URL`, `SUPABASE_ANON_KEY` y `SITE_URL`
+
+**No publicar sin Supabase configurado**: sin esas variables la agenda muestra turnos de ejemplo, que en la web real confundirían a las clientas.
+
+`SITE_URL` arma el link canónico, la imagen que aparece al compartir la web por WhatsApp o Instagram (`public/og.jpg`) y el `sitemap.xml`. Si se cambia el logo o la foto principal, regenerar esa imagen con `node scripts/generar-og.mjs`.
+
+La página `/privacidad` explica qué datos se guardan; si cambia lo que pide el formulario o se agrega otra herramienta de medición, actualizarla.
 
 ## Uso del panel
 

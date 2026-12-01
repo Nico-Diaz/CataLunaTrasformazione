@@ -423,7 +423,8 @@ export default function InspiracionForm() {
         <p className="campo__ayuda">
           {supabase
             ? 'Tus fotos y tu idea le llegan a Catalina por la web; el WhatsApp solo le avisa.'
-            : 'Las fotos las vas a adjuntar en el chat de WhatsApp.'}
+            : 'Las fotos las vas a adjuntar en el chat de WhatsApp.'}{' '}
+          <a href="/privacidad/">Qué pasa con tus datos</a>.
         </p>
       </div>
     </form>

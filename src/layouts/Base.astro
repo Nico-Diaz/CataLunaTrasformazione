@@ -12,6 +12,10 @@ interface Props {
 
 const { title, description, noindex = false, efectos = false } = Astro.props;
 
+// Con SITE_URL configurada (astro.config.mjs) las direcciones salen completas, como piden WhatsApp y Facebook.
+const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const imagenCompartir = Astro.site ? new URL('/og.jpg', Astro.site).href : '/og.jpg';
+
 /** Meta Pixel (Facebook/Instagram Ads). No se carga en páginas privadas (noindex). */
 const META_PIXEL_ID = '1911009566734056';
 ---
@@ -31,6 +35,14 @@ const META_PIXEL_ID = '1911009566734056';
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Catalina Luna" />
+    <meta property="og:image" content={imagenCompartir} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo de Catalina Luna junto a una clienta con vestido largo bordó" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {canonica && !noindex && <link rel="canonical" href={canonica} />}
+    {canonica && !noindex && <meta property="og:url" content={canonica} />}
     {
       efectos && (
         <script is:inline>
