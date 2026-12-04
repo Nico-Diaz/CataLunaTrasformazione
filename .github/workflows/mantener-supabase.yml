@@ -1,0 +1,40 @@
+# Consulta la agenda pública de Supabase cada 3 días para que el proyecto gratuito
+# no se pause por inactividad (Supabase lo pausa después de 7 días sin uso).
+# Si la consulta falla, el workflow queda en rojo y GitHub avisa por mail.
+#
+# Necesita dos secretos del repo (Settings → Secrets and variables → Actions):
+#   SUPABASE_URL y SUPABASE_ANON_KEY, los mismos valores que en Vercel.
+name: Mantener Supabase activo
+
+on:
+  schedule:
+    - cron: '17 12 */3 * *' # cada 3 días, 9:17 h de Mendoza
+  workflow_dispatch: # permite correrlo a mano desde la pestaña Actions
+
+permissions: {}
+
+jobs:
+  consultar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Consultar turnos públicos
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Faltan los secretos SUPABASE_URL o SUPABASE_ANON_KEY."
+            exit 1
+          fi
+          base="${SUPABASE_URL%/}"
+          base="${base%/rest/v1}"
+          codigo=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 10 --max-time 30 \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            "$base/rest/v1/turnos_publicos?select=id&limit=1")
+          echo "Supabase respondió HTTP $codigo"
+          if [ "$codigo" != "200" ]; then
+            echo "::error::Supabase no respondió bien (HTTP $codigo). Revisá si el proyecto está pausado en supabase.com."
+            exit 1
+          fi
